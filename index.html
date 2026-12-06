@@ -383,10 +383,10 @@
       font-weight: 600;
     }
 
-    /* 延伸思維專區響應式排版 */
+    /* 延伸思維專區響應式排版（2x2 格） */
     .ext-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
@@ -530,26 +530,43 @@
 
         <!-- 內嵌 SVG 1：Zn 棒放入 Cu2+ 溶液示意圖 -->
         <div class="diagram-slot">
-          <svg viewBox="0 0 320 124" role="img" aria-label="鋅棒插入銅離子水溶液發生自發置換反應示意圖">
+          <svg viewBox="0 0 320 128" role="img" aria-label="鋅棒插入銅離子水溶液發生自發置換反應示意圖">
+            <defs>
+              <marker id="arr-cu" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-cyan)" />
+              </marker>
+              <marker id="arr-zn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-green)" />
+              </marker>
+            </defs>
+
             <!-- 燒杯與藍色 Cu2+ 溶液 -->
-            <path d="M 42 26 L 42 106 Q 42 114 50 114 L 146 114 Q 154 114 154 106 L 154 26" class="svg-vessel" />
-            <rect x="44" y="54" width="108" height="58" rx="4" fill="rgba(103, 232, 249, 0.22)" />
+            <path d="M 28 24 L 28 108 Q 28 116 36 116 L 148 116 Q 156 116 156 108 L 156 24" class="svg-vessel" />
+            <rect x="30" y="52" width="124" height="62" rx="4" fill="rgba(103, 232, 249, 0.22)" />
+
             <!-- Zn 金屬棒 -->
-            <rect x="86" y="14" width="24" height="86" rx="2" class="svg-pos-fill" />
-            <text x="98" y="34" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green); font-size:10.5px;">Zn</text>
-            <!-- 析出的紅棕色 Cu 顆粒 -->
-            <rect x="83" y="64" width="3" height="32" rx="1" fill="var(--chalk-orange)" />
-            <rect x="110" y="64" width="3" height="32" rx="1" fill="var(--chalk-orange)" />
-            <!-- 溶液內離子標示 -->
-            <text x="64" y="76" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan);">Cu²⁺</text>
-            <text x="132" y="96" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green);">Zn²⁺</text>
+            <rect x="81" y="12" width="24" height="88" rx="2" class="svg-pos-fill" />
+            <text x="93" y="34" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green); font-size:10.5px;">Zn</text>
+
+            <!-- 析出的暗紅色 Cu(s) 固體 -->
+            <rect x="76.5" y="60" width="4.5" height="36" rx="1.5" fill="#991b1b" stroke="#7f1d1d" stroke-width="0.6" />
+            <rect x="105" y="60" width="4.5" height="36" rx="1.5" fill="#991b1b" stroke="#7f1d1d" stroke-width="0.6" />
+            <text x="64" y="109" text-anchor="middle" class="svg-text-sub" style="fill:#ef4444; font-weight:800; font-size:9.5px;">Cu(s)</text>
+
+            <!-- Cu2+ 與指向析出固體的弧線箭頭（Cu 析出） -->
+            <text x="46" y="70" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-weight:700;">Cu²⁺</text>
+            <path d="M 52 74 Q 60 85 74 79" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.5" marker-end="url(#arr-cu)" />
+
+            <!-- Zn 溶解指向 Zn2+ 的弧線箭頭 -->
+            <path d="M 107 72 Q 123 70 130 84" fill="none" stroke="var(--chalk-green)" stroke-width="1.5" marker-end="url(#arr-zn)" />
+            <text x="135" y="99" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-weight:700;">Zn²⁺</text>
 
             <!-- 右側重點說明框 -->
-            <rect x="172" y="20" width="136" height="88" rx="6" fill="rgba(0,0,0,0.18)" stroke="var(--card-border)" stroke-width="1" />
-            <text x="240" y="40" text-anchor="middle" class="svg-text" style="fill:var(--chalk-yellow); font-size:11px;">Zn + Cu²⁺ → Cu + Zn²⁺</text>
-            <text x="240" y="60" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green); font-size:11px;">ΔE° ＝ +1.10 V ＞ 0</text>
-            <text x="240" y="78" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan);">平衡向右（自發）</text>
-            <text x="240" y="96" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-orange);">Zn 溶解 · Cu 析出</text>
+            <rect x="170" y="20" width="138" height="88" rx="6" fill="rgba(0,0,0,0.18)" stroke="var(--card-border)" stroke-width="1" />
+            <text x="239" y="40" text-anchor="middle" class="svg-text" style="fill:var(--chalk-yellow); font-size:11px;">Zn + Cu²⁺ → Cu + Zn²⁺</text>
+            <text x="239" y="60" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green); font-size:11px;">ΔE° ＝ +1.10 V ＞ 0</text>
+            <text x="239" y="78" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan);">平衡向右（自發）</text>
+            <text x="239" y="96" text-anchor="middle" class="svg-text-sub" style="fill:#ef4444;">Zn 溶解 · Cu 析出</text>
           </svg>
           <div class="diagram-caption">圖 1：Zn 棒放入 Cu<sup>2+</sup> 溶液中自發置換（Δ<i>E</i>° ＝ +1.10 V）</div>
         </div>
@@ -781,41 +798,78 @@
     <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
         <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
-          <span>🧠 【展氏新解】延伸思維：半反應係數不乘電位、強度性質與電池電壓</span>
+          <span>🧠 【展氏新解】延伸思維：半反應係數不乘電位、強度性質、能斯特方程式與 Δ<i>E</i>° vs <i>E</i>°</span>
         </div>
-        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">強度性質 · 公式記憶法 · 非標準條件</span>
+        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">強度性質 · 半反應實戰 · 能斯特方程式 · ΔE° vs E°</span>
       </div>
 
       <div class="ext-grid">
 
         <!-- 區塊 A -->
-        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem;">
-          <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem; margin-bottom:4px;">
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem;">
             📌 A. 平衡電子數時「半反應乘以 2」，為什麼 <i>E</i>° 不能跟著乘以 2？
           </div>
-          <p style="font-size:0.79rem; color:var(--text-sub); line-height:1.55;">
-            電位（電壓，單位 V ＝ J/C）是<b>強度性質</b>，代表「每轉移 1 庫侖電量所具有的能量」，與物質的莫耳數無關。例如 2Ag<sup>+</sup> + 2e<sup>-</sup> → 2Ag 的還原電位仍是 <b>+0.80 V</b>，不會變成 +1.60 V。切記：半反應<b>倒寫要變號，但乘係數絕不乘電位</b>！
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            電位（V ＝ J/C）是<b>強度性質</b>，與莫耳數無關。切記：半反應<b>倒寫要變號，乘係數絕不乘電位</b>！
           </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.72rem; line-height:1.55; margin-top:auto;">
+            <div style="color:var(--chalk-yellow); font-weight:700; margin-bottom:2px;">【例】計算 Cu ＋ 2Ag<sup>+</sup> → Cu<sup>2+</sup> ＋ 2Ag 之 Δ<i>E</i>°</div>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cu → Cu<sup>2+</sup> ＋ 2e<sup>-</sup> ，<i>E</i>° ＝ <b>-0.34 V</b><br>
+            ＋）2Ag<sup>+</sup> ＋ 2e<sup>-</sup> → 2Ag ，<i>E</i>° ＝ <b style="color:var(--chalk-green);">+0.80 V</b> <span style="color:var(--chalk-pink);">（×2 不變！）</span>
+            <hr class="eq-divider">
+            <b>Δ<i>E</i>° ＝ (-0.34) ＋ (+0.80) ＝ <span style="color:var(--chalk-yellow);">+0.46 V</span></b>
+          </div>
         </div>
 
         <!-- 區塊 B -->
-        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem;">
-          <div style="font-weight:800; color:var(--chalk-orange); font-size:0.88rem; margin-bottom:4px;">
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-orange); font-size:0.88rem;">
             📌 B. 遇到題目怕背錯公式？用「半反應相加」最穩！
           </div>
-          <p style="font-size:0.79rem; color:var(--text-sub); line-height:1.55;">
-            如果擔心搞混「氧減還」還是「還減氧」，最保險的方法就是<b>直接把反應拆成氧化與還原兩個半反應</b>：順寫照抄電位、逆寫就加負號，最後兩個電位<b>直接相加</b>即得 Δ<i>E</i>°。只要相加結果 ＞ 0，就是自發反應！
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            把反應拆成氧化與還原兩個半反應：<b>順寫照抄電位、逆寫就加負號</b>，最後直接相加，結果 ＞ 0 即自發！
           </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.72rem; line-height:1.55; margin-top:auto;">
+            <div style="color:var(--chalk-orange); font-weight:700; margin-bottom:2px;">【例】已知還原電位 Fe<sup>2+</sup>/Fe (-0.44)、Cu<sup>2+</sup>/Cu (+0.34)，判 Fe ＋ Cu<sup>2+</sup></div>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fe → Fe<sup>2+</sup> ＋ 2e<sup>-</sup> ，<i>E</i>° ＝ <b style="color:var(--chalk-cyan);">+0.44 V</b>（逆寫變號）<br>
+            ＋）Cu<sup>2+</sup> ＋ 2e<sup>-</sup> → Cu ，<i>E</i>° ＝ <b style="color:var(--chalk-green);">+0.34 V</b>（順寫照抄）
+            <hr class="eq-divider">
+            <b>Δ<i>E</i>° ＝ +0.44 ＋ 0.34 ＝ <span style="color:var(--chalk-yellow);">+0.78 V ＞ 0</span>（自發 ✓）</b>
+          </div>
         </div>
 
         <!-- 區塊 C -->
-        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem;">
-          <div style="font-weight:800; color:var(--chalk-yellow); font-size:0.88rem; margin-bottom:4px;">
-            📌 C. 除了溫度與種類，「離子濃度」也會影響實際電壓 <i>E</i> 嗎？
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-yellow); font-size:0.88rem;">
+            📌 C. 非標準濃度怎麼影響實際電壓 <i>E</i>？（能斯特方程式）
           </div>
-          <p style="font-size:0.79rem; color:var(--text-sub); line-height:1.55;">
-            標準電位 Δ<i>E</i>° 已固定在 1 M、1 atm、25°C 下測量；但若在<b>非標準狀態</b>下，改變反應物或產物離子濃度會透過勒沙特列原理影響反應趨勢：<b>增加反應物離子濃度（如 [Cu<sup>2+</sup>] ↑）</b>會使平衡向右，實際電壓 <b><i>E</i> 上升</b>；反之增加產物離子濃度則使 <i>E</i> 下降。
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            標準電位 Δ<i>E</i>° 固定在 1 M、1 atm、25°C 下測量；若為<b>非標準濃度</b>，可由 25°C 的<b>能斯特方程式</b>定量判斷：
           </p>
+          <div class="chem-eq-hero" style="color:var(--chalk-cyan); font-size:0.78rem; margin:2px 0; padding:6px 4px;">
+            <i>E</i> ＝ <i>E</i>° － (0.0592 / <i>n</i>) log <i>Q</i>
+          </div>
+          <p style="font-size:0.75rem; color:var(--text-sub); line-height:1.5; margin-top:auto;">
+            • <i>n</i> ＝ 轉移電子莫耳數；<i>Q</i> ＝ [產物離子] / [反應物離子]<br>
+            • 增加反應物離子濃度（如 [Cu<sup>2+</sup>] ↑）⇒ <b><i>Q</i> ↓ ⇒ 實際電壓 <i>E</i> ↑</b>；反之增加產物離子濃度則 <i>Q</i> ↑ ⇒ <i>E</i> ↓。
+          </p>
+        </div>
+
+        <!-- 區塊 D -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-pink); font-size:0.88rem;">
+            📌 D. 「Δ<i>E</i>° ＞ 0」與「<i>E</i>° ＞ 0」意義差在哪？
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            兩者只差一個 <b>Δ</b>，但物理意義完全不同，千萬別混為一談：
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.73rem; line-height:1.58; margin-top:auto;">
+            • <b style="color:var(--chalk-cyan);"><i>E</i>° ＞ 0（單一半反應）</b>：<br>
+            &nbsp;&nbsp;只是<b>相對於氫（0 V）</b>的活性高低（例：Zn 氧化電位 +0.76 V，僅代表比 H 易失電子，<b>不代表一定會反應</b>）。<br>
+            • <b style="color:var(--chalk-green);">Δ<i>E</i>° ＞ 0（完整氧化還原）</b>：<br>
+            &nbsp;&nbsp;代表<b>兩個半反應相加</b>的總電位差為正 ⇒ 平衡向右（<i>K</i> ＞ 1），該反應為<b style="color:var(--chalk-yellow);">自發反應</b>！
+          </div>
         </div>
 
       </div>
