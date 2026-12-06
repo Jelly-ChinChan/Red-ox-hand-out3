@@ -795,8 +795,8 @@
             <path d="M 60 22 Q 156 8 252 22" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.5" />
             <text x="156" y="14" text-anchor="middle" class="svg-text" style="fill:var(--chalk-yellow); font-size:10px;">ΔE° ＝ 1.10 V</text>
 
-            <!-- 下方數線：改以 Ni (M) = 0 為基準 -->
-            <text x="14" y="84" class="svg-text-sub" style="fill:var(--chalk-orange);">② 改以 Ni (M) 為 0 V（全部平移）：</text>
+            <!-- 下方數線：改以 Ni = 0 為基準 -->
+            <text x="14" y="84" class="svg-text-sub" style="fill:var(--chalk-orange);">② 改以 Ni 為 0 V（全部平移）：</text>
             <line x1="20" y1="110" x2="298" y2="110" class="svg-axis" marker-end="url(#arr-num)" />
 
             <line x1="60" y1="104" x2="60" y2="116" class="svg-neg" stroke-width="2" />
@@ -950,6 +950,27 @@
         </div>
 
       </div>
+
+      <!-- 展哥講解：由 E = 0 推導平衡常數 K -->
+      <div style="background: var(--ext-inner-box); border: 1.5px solid var(--chalk-yellow); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+        <div style="font-weight:900; color:var(--chalk-yellow); font-size:0.9rem;">
+          💡 展哥講解：當 <i>E</i> ＝ 0（達平衡）時，如何推導出平衡常數 <i>K</i>？
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+          當反應達到化學平衡時，電池不再產生電流（<b><i>E</i> ＝ 0</b>），且反應商數等於平衡常數（<b><i>Q</i> ＝ <i>K</i></b>）。將此條件代入 25°C 的能斯特方程式：
+        </p>
+        <div class="reaction-box" style="padding:7px 8px; font-size:0.76rem; line-height:1.65;">
+          ① <b>0 ＝ Δ<i>E</i>° － (0.0592 / <i>n</i>) log <i>K</i></b><br>
+          ② 移項整理：<b>log <i>K</i> ＝ (<i>n</i> · Δ<i>E</i>°) / 0.0592</b>
+          <div class="chem-eq-hero" style="color:var(--chalk-yellow); font-size:0.84rem; margin:5px 0 2px 0; padding:6px;">
+            平衡常數 <i>K</i> ＝ 10<sup><span class="cloze">(<i>n</i> · Δ<i>E</i>°) / 0.0592</span></sup>
+          </div>
+        </div>
+        <p style="font-size:0.76rem; color:var(--text-sub); line-height:1.5;">
+          ★ <b>呼應第一欄結論</b>：由公式可看出，只要 <b>Δ<i>E</i>° ＞ 0</b>，指數即大於 0 ⇒ 必然 <b><i>K</i> ＞ 1</b>（平衡向右、自發反應）；反之 Δ<i>E</i>° ＜ 0 則 <i>K</i> ＜ 1（非自發）。
+        </p>
+      </div>
+
     </div>
 
     <!-- 頁尾版權 -->
