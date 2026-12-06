@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>【展氏新解】氧化還原反應的平衡趨勢（ΔE°）與自發性預測</title>
+  <meta name="description" content="高三化學選修：氧化還原反應的平衡趨勢（ΔE°）、半反應相加公式、標準還原電位預測自發與隨堂測驗。">
+  <meta property="og:title" content="【展氏新解】氧化還原反應的平衡趨勢（ΔE°）與自發性預測">
+  <meta property="og:description" content="① 平衡趨勢與 K 值 · ② 半反應相加與公式 · ③ 還原電位預測自發 · ④ 影響 ΔE° 之因素">
   <style>
     :root {
       --bg-board: #142c1f;
@@ -278,14 +281,6 @@
 
     body.theme-paper .chem-eq-hero {
       background: rgba(15, 23, 42, 0.04);
-    }
-
-    .eq-align {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 2px 6px;
-      font-size: 0.76rem;
-      line-height: 1.55;
     }
 
     .eq-divider {
@@ -590,13 +585,32 @@
           </div>
         </div>
 
-        <div class="reaction-box" style="border-left: 3px solid var(--chalk-orange);">
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-orange); padding: 7px 6px;">
           <div class="sub-head" style="color:var(--chalk-orange);">2. 逆反應需變號（氧化 ⇄ 還原）</div>
-          <div style="font-size:0.74rem; line-height:1.58;">
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Zn → Zn<sup>2+</sup> ＋ 2e<sup>-</sup> ，<i>E</i>° ＝ <b>0.76</b>（氧化電位）<br>
-            ＋）Cu<sup>2+</sup> ＋ 2e<sup>-</sup> → Cu ，<i>E</i>° ＝ <span class="cloze" style="color:var(--chalk-orange); font-weight:bold;">-(-0.34)</span>（還原電位）
-            <hr class="eq-divider">
-            Zn ＋ Cu<sup>2+</sup> → Cu ＋ Zn<sup>2+</sup> ，Δ<i>E</i>° ＝ <b>1.10 V</b>（氧化還原電位）
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:clamp(0.62rem, 2.6vw, 0.74rem); line-height:1.6;">
+              <tr>
+                <td style="width:18px;"></td>
+                <td style="white-space:nowrap; padding-right:4px;">Zn → Zn<sup>2+</sup> ＋ 2e<sup>-</sup></td>
+                <td style="text-align:right; white-space:nowrap; padding-left:4px;"><i>E</i>°</td>
+                <td style="text-align:center; white-space:nowrap; padding:0 2px;">＝</td>
+                <td style="white-space:nowrap;"><b>0.76</b>（氧化電位）</td>
+              </tr>
+              <tr style="border-bottom:1.5px solid var(--text-sub);">
+                <td style="color:var(--chalk-yellow); font-weight:700; white-space:nowrap; padding-right:2px;">＋)</td>
+                <td style="white-space:nowrap; padding-right:4px;">Cu<sup>2+</sup> ＋ 2e<sup>-</sup> → Cu</td>
+                <td style="text-align:right; white-space:nowrap; padding-left:4px;"><i>E</i>°</td>
+                <td style="text-align:center; white-space:nowrap; padding:0 2px;">＝</td>
+                <td style="white-space:nowrap;"><span class="cloze" style="color:var(--chalk-orange); font-weight:bold;">-(-0.34)</span>（還原電位）</td>
+              </tr>
+              <tr>
+                <td style="padding-top:3px;"></td>
+                <td style="padding-top:3px; white-space:nowrap; padding-right:4px; font-weight:800;">Zn ＋ Cu<sup>2+</sup> → Cu ＋ Zn<sup>2+</sup></td>
+                <td style="padding-top:3px; text-align:right; white-space:nowrap; padding-left:4px; font-weight:800;">Δ<i>E</i>°</td>
+                <td style="padding-top:3px; text-align:center; white-space:nowrap; padding:0 2px; font-weight:800;">＝</td>
+                <td style="padding-top:3px; white-space:nowrap;"><b>1.10 V</b>（氧化還原電位差）</td>
+              </tr>
+            </table>
           </div>
         </div>
 
@@ -642,12 +656,38 @@
           <b>(3) M ＋ Zn<sup>2+</sup></b> <span class="tag-no">非自發 ✕</span><br>
           Δ<i>E</i>° ＝ Zn還 － M還 ＝ (-0.76) － (-0.25) ＝ <span class="cloze" style="color:var(--chalk-red); font-weight:bold;">-0.51 ＜ 0</span><br>
 
-          <b>(4) Cu ＋ M<sup>2+</sup></b> <span class="tag-no">非自發 ✕</span><br>
-          <span style="color:var(--text-sub);">列式：Cu → Cu<sup>2+</sup> + 2e<sup>-</sup> (-0.34) ＋ M<sup>2+</sup> + 2e<sup>-</sup> → M (-0.25)</span><br>
-          Δ<i>E</i>° ＝ (-0.34) ＋ (-0.25) ＝ <span class="cloze" style="color:var(--chalk-red); font-weight:bold;">-0.59 ＜ 0</span><br>
+          <div style="margin-top:6px; padding-top:5px; border-top:1px dashed var(--card-border);">
+            <b>(4) Cu ＋ M<sup>2+</sup></b> <span class="tag-no">非自發 ✕</span>
+            <table style="width:100%; border-collapse:collapse; margin:4px 0; font-size:0.71rem; line-height:1.45;">
+              <tr>
+                <td style="width:22px; color:var(--chalk-yellow); font-weight:700;"></td>
+                <td style="text-align:right; white-space:nowrap;">Cu</td>
+                <td style="text-align:center; width:18px;">→</td>
+                <td style="white-space:nowrap;">Cu<sup>2+</sup> ＋ 2e<sup>-</sup></td>
+                <td style="text-align:right; white-space:nowrap; color:var(--chalk-pink);"><i>E</i>°＝-0.34</td>
+              </tr>
+              <tr style="border-bottom:1.5px solid var(--text-sub);">
+                <td style="color:var(--chalk-yellow); font-weight:700;">＋)</td>
+                <td style="text-align:right; white-space:nowrap;">M<sup>2+</sup> ＋ 2e<sup>-</sup></td>
+                <td style="text-align:center;">→</td>
+                <td style="white-space:nowrap;">M</td>
+                <td style="text-align:right; white-space:nowrap; color:var(--chalk-cyan);"><i>E</i>°＝-0.25</td>
+              </tr>
+              <tr>
+                <td style="padding-top:3px;"></td>
+                <td style="padding-top:3px; text-align:right; font-weight:800; white-space:nowrap;">Cu ＋ M<sup>2+</sup></td>
+                <td style="padding-top:3px; text-align:center; font-weight:800;">→</td>
+                <td style="padding-top:3px; font-weight:800; white-space:nowrap;">M ＋ Cu<sup>2+</sup></td>
+                <td style="padding-top:3px; text-align:right; font-weight:800; white-space:nowrap; color:var(--chalk-red);">Δ<i>E</i>°＝<span class="cloze">-0.59</span>＜0</td>
+              </tr>
+            </table>
+          </div>
 
-          <b>(5) M ＋ Cu<sup>2+</sup></b> <span class="tag-yes">自發 ✓</span><br>
-          Δ<i>E</i>° ＝ Cu還 － M還 ＝ (+0.34) － (-0.25) ＝ <b style="color:var(--chalk-green);">+0.59 ＞ 0</b>
+          <div style="margin-top:4px; padding:5px 6px; background:rgba(253,224,71,0.1); border-radius:5px; border:1px dashed var(--chalk-yellow);">
+            <b>(5) M ＋ Cu<sup>2+</sup></b> <span class="tag-yes">自發 ✓</span><br>
+            <span style="color:var(--chalk-yellow); font-weight:700;">★ 展哥捷徑：</span>(4) 與 (5) 互為逆反應，<b>只需算其中一個即可，另一個答案直接相反</b>！<br>
+            由 (4) 知 Δ<i>E</i>° ＝ -0.59 V ⇒ (5) 的 Δ<i>E</i>° ＝ <span class="cloze" style="color:var(--chalk-green); font-weight:bold;">+0.59 V ＞ 0</span>
+          </div>
         </div>
 
         <div class="note-pill">
@@ -665,8 +705,14 @@
         <div class="section-box" style="border-left-color: var(--chalk-green); padding:7px;">
           <div class="sub-head" style="color:var(--chalk-green);">Δ<i>E</i>° 是否受下列因素影響？</div>
           <div style="font-size:0.76rem; line-height:1.58;">
-            <b>1. 溫度</b> <span class="tag-yes">✓ 會影響</span><br>
-            &nbsp;&nbsp;例如電池：<i>T</i> ↑ 時 Δ<i>E</i>° ↓（電壓降）；<i>T</i> ↓ 時 Δ<i>E</i>° ↑（故電池常<span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">低溫保存</span>）。<br>
+            <b>1. 溫度</b> <span class="tag-yes">✓ 會影響</span>
+            <div style="display:flex; gap:2px; margin:2px 0 4px 6px;">
+              <span style="white-space:nowrap;">例如電池：</span>
+              <div>
+                <i>T</i> ↑ 時 Δ<i>E</i>° ↓（<span class="cloze" style="color:var(--chalk-pink); font-weight:bold;">電壓不如預期</span>）；<br>
+                <i>T</i> ↓ 時 Δ<i>E</i>° ↑（<span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">散熱很重要</span>）。
+              </div>
+            </div>
             <b>2. 氧化劑或還原劑種類</b> <span class="tag-yes">✓ 會影響</span><br>
             <b>3. 改成不用氫當參考（<i>E</i>° ＝ 0）</b> <span class="tag-no">✕ 不會影響</span>
           </div>
