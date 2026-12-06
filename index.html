@@ -1,3 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【展氏新解】氧化還原反應的平衡趨勢（ΔE°）與自發性預測</title>
+  <meta name="description" content="高三化學選修：氧化還原反應的平衡趨勢（ΔE°）、半反應相加公式、標準還原電位預測自發與隨堂測驗。">
+  <meta property="og:title" content="【展氏新解】氧化還原反應的平衡趨勢（ΔE°）與自發性預測">
+  <meta property="og:description" content="① 平衡趨勢與 K 值 · ② 半反應相加與公式 · ③ 還原電位預測自發 · ④ 影響 ΔE° 之因素">
+  <style>
+    :root {
+      --bg-board: #142c1f;
+      --board-frame: #3d2314;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --chalk-yellow: #fde047;
+      --chalk-cyan: #67e8f9;
+      --chalk-orange: #fdba74;
+      --chalk-green: #86efac;
+      --chalk-red: #f87171;
+      --chalk-pink: #f472b6;
+      --chalk-purple: #c084fc;
+      --highlight-bg: rgba(253, 224, 71, 0.18);
+      --section-box-bg: rgba(0, 0, 0, 0.22);
+      --reaction-bg: rgba(0, 0, 0, 0.35);
+      --diagram-bg: rgba(8, 22, 15, 0.72);
+      --table-th-bg: rgba(255, 255, 255, 0.1);
+      --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+
+      --ext-card-bg: #131a2e;
+      --ext-card-border: #3b4261;
+      --ext-title: #c084fc;
+      --ext-badge-bg: rgba(192, 132, 252, 0.18);
+      --ext-badge-border: #a855f7;
+      --ext-inner-box: rgba(0, 0, 0, 0.3);
+    }
+
+    body.theme-paper {
+      --bg-board: #ffffff;
+      --board-frame: #94a3b8;
+      --card-bg: #f8fafc;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --chalk-yellow: #92400e;
+      --chalk-cyan: #0284c7;
+      --chalk-orange: #c2410c;
+      --chalk-green: #15803d;
+      --chalk-red: #b91c1c;
+      --chalk-pink: #be185d;
+      --chalk-purple: #7e22ce;
+      --highlight-bg: #fef3c7;
+      --section-box-bg: #f1f5f9;
+      --reaction-bg: #e2e8f0;
+      --diagram-bg: #f1f5f9;
+      --table-th-bg: #e2e8f0;
+      --box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+      --ext-card-bg: #f5f3ff;
+      --ext-card-border: #c7d2fe;
+      --ext-title: #4338ca;
+      --ext-badge-bg: #ede9fe;
+      --ext-badge-border: #6366f1;
+      --ext-inner-box: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; overflow-x: hidden; }
+
+    body {
+      background-color: #08100c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      padding: 8px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-wrap: pretty;
+    }
+
+    body.theme-paper { background-color: #e2e8f0; }
+
+    .toolbar {
+      width: 100%;
+      max-width: 1680px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.theme-paper .toolbar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .toolbar-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar-title { font-weight: 700; font-size: 0.88rem; }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+
+    .btn {
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+    .btn-primary { background: #2563eb !important; color: #ffffff !important; border-color: #3b82f6 !important; }
+
+    .board-container {
+      width: 100%;
+      max-width: 1680px;
+      background-color: var(--bg-board);
+      border: 8px solid var(--board-frame);
+      border-radius: 14px;
+      box-shadow: var(--box-shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) { .board-container { border-width: 5px; padding: 8px; } }
+
+    .board-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--card-border);
+      padding-bottom: 10px;
+    }
+
+    .main-title-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .board-header h1 {
+      font-size: clamp(1.2rem, 3.2vw, 1.6rem);
+      letter-spacing: 1.5px;
+      color: var(--chalk-yellow);
+      font-weight: 900;
+    }
+
+    .badge-pill {
+      font-size: 0.78rem;
+      background: var(--highlight-bg);
+      color: var(--chalk-cyan);
+      padding: 3px 8px;
+      border-radius: 20px;
+      border: 1px solid var(--chalk-cyan);
+      font-weight: 700;
+    }
+
+    /* 4 欄大黑板架構（對應板書四大區塊） */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1280px) { .board-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .board-grid { grid-template-columns: 1fr; } }
+
+    .col-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .col-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--chalk-yellow);
+      border-bottom: 2px solid var(--chalk-cyan);
+      padding-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .section-box {
+      background: var(--section-box-bg);
+      border-left: 3px solid var(--chalk-yellow);
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 0.81rem;
+      line-height: 1.55;
+    }
+
+    .sub-head {
+      font-weight: 900;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+      letter-spacing: 0.3px;
+    }
+    body.theme-paper .sub-head { color: #1e293b; }
+
+    .reaction-box {
+      background: var(--reaction-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
+      font-size: 0.78rem;
+      line-height: 1.58;
+      letter-spacing: -0.2px;
+    }
+
+    .chem-eq-hero {
+      font-weight: 900;
+      color: var(--chalk-green);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 5px 4px;
+      margin: 4px 0;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 6px;
+      border: 1px dashed var(--card-border);
+      letter-spacing: -0.2px;
+    }
+
+    body.theme-paper .chem-eq-hero {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .eq-divider {
+      border: none;
+      border-top: 1.5px solid var(--text-sub);
+      margin: 4px 0;
+    }
+
+    .tag-yes {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(134, 239, 172, 0.2);
+      color: var(--chalk-green);
+      border: 1px solid var(--chalk-green);
+      font-weight: 800;
+      font-size: 0.72rem;
+    }
+
+    .tag-no {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(248, 113, 113, 0.2);
+      color: var(--chalk-red);
+      border: 1px solid var(--chalk-red);
+      font-weight: 800;
+      font-size: 0.72rem;
+    }
+
+    .gold-glow {
+      background: rgba(253, 224, 71, 0.25) !important;
+      color: var(--chalk-yellow) !important;
+      font-weight: 900 !important;
+      text-shadow: 0 0 8px rgba(253, 224, 71, 0.8), 0 0 15px rgba(253, 224, 71, 0.5);
+      border: 1.5px solid var(--chalk-yellow) !important;
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.4);
+      animation: goldPulse 2s infinite alternate;
+    }
+
+    @keyframes goldPulse {
+      0% { box-shadow: 0 0 5px rgba(253, 224, 71, 0.4); }
+      100% { box-shadow: 0 0 14px rgba(253, 224, 71, 0.8); }
+    }
+
+    .note-pill {
+      display: block;
+      text-align: center;
+      padding: 5px 7px;
+      border-radius: 4px;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      font-size: 0.74rem;
+      line-height: 1.48;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    /* 內嵌 SVG 容器 */
+    .diagram-slot {
+      width: 100%;
+      background-color: var(--diagram-bg);
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .diagram-slot svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 195px;
+    }
+
+    .svg-axis { stroke: var(--text-sub); stroke-width: 1.8; fill: none; }
+    .svg-axis-thin { stroke: var(--text-sub); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; opacity: 0.8; }
+    .svg-text { fill: var(--text-main); font-size: 11.5px; font-weight: 700; font-family: "Noto Sans TC", sans-serif; }
+    .svg-text-sub { fill: var(--text-sub); font-size: 10px; font-weight: 600; font-family: "Noto Sans TC", sans-serif; }
+    .svg-pos { fill: var(--chalk-green); stroke: var(--chalk-green); }
+    .svg-pos-fill { fill: rgba(134, 239, 172, 0.24); stroke: var(--chalk-green); stroke-width: 1.8; }
+    body.theme-paper .svg-pos-fill { fill: rgba(21, 128, 61, 0.16); }
+    .svg-neg { fill: var(--chalk-pink); stroke: var(--chalk-pink); }
+    .svg-neg-fill { fill: rgba(244, 114, 182, 0.24); stroke: var(--chalk-pink); stroke-width: 1.8; }
+    body.theme-paper .svg-neg-fill { fill: rgba(190, 24, 93, 0.15); }
+    .svg-accent { fill: var(--chalk-yellow); stroke: var(--chalk-yellow); }
+    .svg-cyan { fill: var(--chalk-cyan); stroke: var(--chalk-cyan); }
+    .svg-vessel { stroke: var(--chalk-cyan); stroke-width: 1.8; fill: rgba(103, 232, 249, 0.08); }
+    body.theme-paper .svg-vessel { fill: rgba(2, 132, 199, 0.07); }
+
+    .diagram-caption {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* 延伸思維專區響應式排版（2x2 格） */
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .ext-grid { grid-template-columns: 1fr; }
+    }
+
+    /* 挖空模式樣式 */
+    .cloze { transition: background-color 0.2s ease, color 0.2s ease; cursor: default; }
+    body.cloze-mode .cloze {
+      background: #475569 !important;
+      color: transparent !important;
+      border-radius: 4px;
+      padding: 0 5px;
+      margin: 0 1px;
+      cursor: pointer !important;
+      user-select: none;
+      border: 1px dashed var(--chalk-yellow) !important;
+      display: inline-block;
+      vertical-align: baseline;
+      min-width: 1.5em;
+    }
+    body.cloze-mode.theme-paper .cloze { background: #cbd5e1 !important; border: 1px dashed #475569 !important; }
+    body.cloze-mode .cloze.revealed {
+      background: var(--highlight-bg) !important;
+      color: inherit !important;
+      border: 1.5px solid var(--chalk-green) !important;
+      cursor: pointer !important;
+    }
+
+    /* 測驗 Modal */
+    .quiz-modal {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: none;
+      overflow-y: auto;
+      padding: 16px 8px;
+    }
+    .quiz-modal.active { display: flex; justify-content: center; align-items: flex-start; }
+    .quiz-card-container {
+      background: #0f172a; border: 2px solid #334155; border-radius: 12px;
+      width: 100%; max-width: 860px; color: #f8fafc; padding: 16px; margin: auto;
+      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+    body.theme-paper .quiz-card-container { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #475569; padding-bottom: 10px; gap: 8px; flex-wrap: wrap;
+    }
+    .quiz-stats-bar {
+      display: flex; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.06); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+    }
+    body.theme-paper .quiz-stats-bar { background: #f1f5f9; }
+    .question-block {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid #334155; border-radius: 8px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    body.theme-paper .question-block { background: #f8fafc; border-color: #e2e8f0; }
+    .q-badge { font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #3b82f6; color: #fff; width: fit-content; }
+    .option-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-btn {
+      text-align: left; padding: 8px 12px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid #475569; color: inherit; cursor: pointer; font-size: 0.85rem;
+      transition: all 0.15s;
+    }
+    body.theme-paper .opt-btn { background: #ffffff; border-color: #cbd5e1; }
+    .opt-btn.correct { background: #14532d !important; border-color: #22c55e !important; color: #86efac !important; font-weight: bold; }
+    body.theme-paper .opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
+    .opt-btn.wrong { background: #7f1d1d !important; border-color: #ef4444 !important; color: #fca5a5 !important; font-weight: bold; }
+    body.theme-paper .opt-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+    .expl-box {
+      margin-top: 4px; padding: 8px; background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid #f59e0b; border-radius: 4px; font-size: 0.82rem; display: none; line-height: 1.5;
+    }
+    body.theme-paper .expl-box { background: #f1f5f9; }
+    .expl-box.show { display: block; }
+
+    .footer {
+      text-align: center; padding: 14px 0 6px 0; border-top: 1px dashed var(--card-border);
+      font-size: 0.8rem; color: var(--text-sub); display: flex; flex-direction: column; gap: 4px; align-items: center;
+    }
+    .footer-copyright { font-weight: 800; color: var(--chalk-yellow); letter-spacing: 1px; }
+
+    @media print {
+      .toolbar, .quiz-modal { display: none !important; }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .board-container { border: none !important; box-shadow: none !important; max-width: 100% !important; }
+      @page { size: A4 landscape; margin: 4mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 控制工具列 -->
+  <div class="toolbar">
+    <div class="toolbar-title-wrap">
+      <span class="brand-tag">展氏新解</span>
+      <span class="toolbar-title">氧化還原反應的平衡趨勢（ΔE°）與自發性預測</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="openQuiz()">📝 進入隨堂測驗</button>
+      <button class="btn" onclick="toggleTheme()">🎨 切換黑板/紙本模式</button>
+      <button class="btn" onclick="toggleCloze()">✏️ 課堂挖空複習</button>
+      <button class="btn" onclick="window.print()">🖨️ 列印 A4 講義</button>
+    </div>
+  </div>
+
+  <div class="board-container">
+
+    <!-- 頂部黑板標題 -->
+    <div class="board-header">
+      <div class="main-title-wrap">
+        <span class="brand-tag" style="font-size:0.95rem; padding:3px 8px;">展氏新解</span>
+        <h1>氧化還原反應的平衡趨勢（Δ<i>E</i>°）與自發性預測</h1>
+        <span class="badge-pill">① 平衡趨勢與 K 值 · ② 半反應相加與公式 · ③ 還原電位預測自發 · ④ 影響 ΔE° 之因素</span>
+      </div>
+    </div>
+
+    <!-- 四大核心欄位（完整對應板書結構 + 內嵌 SVG） -->
+    <div class="board-grid">
+
+      <!-- 欄位一：氧化還原反應的平衡趨勢 ΔE° -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>一、反應的平衡趨勢 Δ<i>E</i>°</span>
+          <span style="font-size:0.72rem; opacity:0.85;">自發與 K 值</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-yellow);">
+          <div class="sub-head" style="color:var(--chalk-yellow);">1. 反應趨勢與平衡常數 <i>K</i></div>
+          <div style="font-size:0.77rem; line-height:1.58;">
+            <b>還原劑 ＋ 氧化劑 → 產物 ＋ 產物</b><br>
+            • 當 Δ<i>E</i>° ＝ <b>1 V</b> 時，此時 <i>K</i> ≈ <span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">10<sup>18～19</sup></span>（很大 ＝ 產物多／反應物少）。<br>
+            • 表示<b>平衡向右</b>，又稱 <span class="gold-glow" style="padding:0 5px; border-radius:4px;"><span class="cloze">自發反應</span></span>（<b>Δ<i>E</i>° ＞ 0，<i>K</i> ＞ 1</b>）。
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 1：Zn 棒放入 Cu2+ 溶液示意圖 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 320 128" role="img" aria-label="鋅棒插入銅離子水溶液發生自發置換反應示意圖">
+            <defs>
+              <marker id="arr-cu" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-cyan)" />
+              </marker>
+              <marker id="arr-zn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-green)" />
+              </marker>
+              <marker id="arr-e" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chalk-yellow)" />
+              </marker>
+            </defs>
+
+            <!-- 燒杯與藍色 Cu2+ 溶液 -->
+            <path d="M 28 24 L 28 108 Q 28 116 36 116 L 148 116 Q 156 116 156 108 L 156 24" class="svg-vessel" />
+            <rect x="30" y="52" width="124" height="62" rx="4" fill="rgba(103, 232, 249, 0.22)" />
+
+            <!-- Zn 金屬棒 -->
+            <rect x="81" y="12" width="24" height="88" rx="2" class="svg-pos-fill" />
+            <text x="93" y="34" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green); font-size:10.5px;">Zn</text>
+
+            <!-- 左側析出的暗紅色 Cu(s) 固體 -->
+            <rect x="76.5" y="60" width="4.5" height="36" rx="1.5" fill="#991b1b" stroke="#7f1d1d" stroke-width="0.6" />
+            <text x="64" y="109" text-anchor="middle" class="svg-text-sub" style="fill:#ef4444; font-weight:800; font-size:9.5px;">Cu(s)</text>
+
+            <!-- Cu2+ 與指向析出固體的弧線箭頭（Cu 析出） -->
+            <text x="46" y="70" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan); font-weight:700;">Cu²⁺</text>
+            <path d="M 52 74 Q 60 85 74 79" fill="none" stroke="var(--chalk-cyan)" stroke-width="1.5" marker-end="url(#arr-cu)" />
+
+            <!-- Zn 溶解指向 Zn2+ 的弧線箭頭 -->
+            <path d="M 105 72 Q 122 70 130 84" fill="none" stroke="var(--chalk-green)" stroke-width="1.5" marker-end="url(#arr-zn)" />
+            <text x="135" y="99" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green); font-weight:700;">Zn²⁺</text>
+
+            <!-- Zn 片中央 2e- 與電子轉移弧線箭頭（從 Zn2+ 箭頭起點指向 Cu2+ 箭頭終點） -->
+            <text x="93" y="68" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-yellow); font-weight:800; font-size:9.5px;">2e⁻</text>
+            <path d="M 105 72 Q 93 82 81 79" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.5" marker-end="url(#arr-e)" />
+
+            <!-- 右側重點說明框 -->
+            <rect x="170" y="20" width="138" height="88" rx="6" fill="rgba(0,0,0,0.18)" stroke="var(--card-border)" stroke-width="1" />
+            <text x="239" y="40" text-anchor="middle" class="svg-text" style="fill:var(--chalk-yellow); font-size:11px;">Zn + Cu²⁺ → Cu + Zn²⁺</text>
+            <text x="239" y="60" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green); font-size:11px;">ΔE° ＝ +1.10 V ＞ 0</text>
+            <text x="239" y="78" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-cyan);">平衡向右（自發）</text>
+            <text x="239" y="96" text-anchor="middle" class="svg-text-sub" style="fill:#ef4444;">Zn 溶解 · Cu 析出</text>
+          </svg>
+          <div class="diagram-caption">圖 1：Zn 棒放入 Cu<sup>2+</sup> 溶液中自發置換（Δ<i>E</i>° ＝ +1.10 V）</div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-green); padding: 7px 6px;">
+          <div class="sub-head" style="color:var(--chalk-green);">2. 計算方式（半反應相加）</div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:clamp(0.68rem, 2.8vw, 0.75rem); line-height:1.6;">
+              <tr>
+                <td style="width:20px;"></td>
+                <td style="text-align:right; white-space:nowrap;">Zn</td>
+                <td style="text-align:center; padding:0 4px;">→</td>
+                <td style="white-space:nowrap; padding-right:6px;">Zn<sup>2+</sup> ＋ 2e<sup>-</sup></td>
+                <td style="text-align:right; white-space:nowrap;"><i>E</i>°</td>
+                <td style="text-align:center; padding:0 2px;">＝</td>
+                <td style="white-space:nowrap;"><b>+0.76 V</b></td>
+              </tr>
+              <tr style="border-bottom:1.5px solid var(--text-sub);">
+                <td style="color:var(--chalk-yellow); font-weight:700; white-space:nowrap; padding-right:2px;">＋)</td>
+                <td style="text-align:right; white-space:nowrap;">Cu<sup>2+</sup> ＋ 2e<sup>-</sup></td>
+                <td style="text-align:center; padding:0 4px;">→</td>
+                <td style="white-space:nowrap; padding-right:6px;">Cu</td>
+                <td style="text-align:right; white-space:nowrap;"><i>E</i>°</td>
+                <td style="text-align:center; padding:0 2px;">＝</td>
+                <td style="white-space:nowrap;"><b>+0.34 V</b></td>
+              </tr>
+              <tr>
+                <td style="padding-top:3px;"></td>
+                <td style="padding-top:3px; text-align:right; white-space:nowrap; font-weight:800;">Zn ＋ Cu<sup>2+</sup></td>
+                <td style="padding-top:3px; text-align:center; padding-left:4px; padding-right:4px; font-weight:800;">→</td>
+                <td style="padding-top:3px; white-space:nowrap; padding-right:6px; font-weight:800;">Cu ＋ Zn<sup>2+</sup></td>
+                <td style="padding-top:3px; text-align:right; white-space:nowrap; font-weight:800;">Δ<i>E</i>°</td>
+                <td style="padding-top:3px; text-align:center; padding:0 2px; font-weight:800;">＝</td>
+                <td style="padding-top:3px; white-space:nowrap;"><span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">+1.10 V</span></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="note-pill">
+          📌 展哥口訣：Δ<i>E</i>° ＞ 0 就是「平衡向右、自發反應」！
+        </div>
+      </div>
+
+      <!-- 欄位二：半反應相加與 ΔE° 公式推導 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>二、Δ<i>E</i>° 公式推導</span>
+          <span style="font-size:0.72rem; opacity:0.85;">氧化 vs 還原</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-cyan);">
+          <div class="sub-head" style="color:var(--chalk-cyan);">1. 題給條件（皆為氧化電位）</div>
+          <div style="font-size:0.77rem; line-height:1.55;">
+            • Zn 的氧化電位 ＝ <b style="color:var(--chalk-green);">+0.76 V</b><br>
+            • Cu 的氧化電位 ＝ <b style="color:var(--chalk-pink);">-0.34 V</b><br>
+            • 求：<b>Zn ＋ Cu<sup>2+</sup> → Cu ＋ Zn<sup>2+</sup></b> 之 Δ<i>E</i>° ＝ ？
+          </div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-orange); padding: 7px 6px;">
+          <div class="sub-head" style="color:var(--chalk-orange);">2. 逆反應需變號（氧化 ⇄ 還原）</div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:clamp(0.62rem, 2.6vw, 0.74rem); line-height:1.6;">
+              <tr>
+                <td style="width:18px;"></td>
+                <td style="white-space:nowrap; padding-right:4px;">Zn → Zn<sup>2+</sup> ＋ 2e<sup>-</sup></td>
+                <td style="text-align:right; white-space:nowrap; padding-left:4px;"><i>E</i>°</td>
+                <td style="text-align:center; white-space:nowrap; padding:0 2px;">＝</td>
+                <td style="white-space:nowrap;"><b>0.76</b>（氧化電位）</td>
+              </tr>
+              <tr style="border-bottom:1.5px solid var(--text-sub);">
+                <td style="color:var(--chalk-yellow); font-weight:700; white-space:nowrap; padding-right:2px;">＋)</td>
+                <td style="white-space:nowrap; padding-right:4px;">Cu<sup>2+</sup> ＋ 2e<sup>-</sup> → Cu</td>
+                <td style="text-align:right; white-space:nowrap; padding-left:4px;"><i>E</i>°</td>
+                <td style="text-align:center; white-space:nowrap; padding:0 2px;">＝</td>
+                <td style="white-space:nowrap;"><span class="cloze" style="color:var(--chalk-orange); font-weight:bold;">-(-0.34)</span>（還原電位）</td>
+              </tr>
+              <tr>
+                <td style="padding-top:3px;"></td>
+                <td style="padding-top:3px; white-space:nowrap; padding-right:4px; font-weight:800;">Zn ＋ Cu<sup>2+</sup> → Cu ＋ Zn<sup>2+</sup></td>
+                <td style="padding-top:3px; text-align:right; white-space:nowrap; padding-left:4px; font-weight:800;">Δ<i>E</i>°</td>
+                <td style="padding-top:3px; text-align:center; white-space:nowrap; padding:0 2px; font-weight:800;">＝</td>
+                <td style="padding-top:3px; white-space:nowrap;"><b>1.10 V</b>（氧化還原電位差）</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-yellow);">
+          <div class="sub-head" style="color:var(--chalk-yellow);">3. 兩大通用公式（必背！）</div>
+          <div style="font-size:0.75rem; line-height:1.6;">
+            Δ<i>E</i>° ＝ Zn 的氧化電位 ＋ Cu<sup>2+</sup> 的還原電位<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;＝ Zn 的氧化電位 ＋ (－Cu 的氧化電位)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;＝ 0.76 ＋ [－(-0.34)] ＝ <b>1.10 V</b>
+          </div>
+          <div class="chem-eq-hero" style="color:var(--chalk-yellow); font-size:0.75rem; line-height:1.65; margin-top:6px;">
+            公式 ①：<span class="cloze">Δ<i>E</i>° ＝ 氧化者氧化電位 － 還原者氧化電位</span><br>
+            公式 ②：<span class="cloze">Δ<i>E</i>° ＝ 還原者還原電位 － 氧化者還原電位</span>
+          </div>
+        </div>
+
+        <div class="note-pill">
+          💡 展哥口訣：用氧化電位「氧減還」，用還原電位「還減氧」！
+        </div>
+      </div>
+
+      <!-- 欄位三：利用標準「還原電位」預測自發反應 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>三、預測哪些反應為自發</span>
+          <span style="font-size:0.72rem; opacity:0.85;">標準還原電位</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-purple); padding:7px;">
+          <div class="sub-head" style="color:var(--chalk-purple);">題給「標準還原電位」<i>E</i>°<sub>還</sub></div>
+          <div style="font-size:0.76rem; line-height:1.5; font-weight:700;">
+            <span style="color:var(--chalk-green);">Zn (-0.76 V)</span> ｜ <span style="color:var(--chalk-pink);">Cu (+0.34 V)</span> ｜ <span style="color:var(--chalk-cyan);">M (-0.25 V，模擬 Ni)</span>
+          </div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-cyan); padding:7px; font-size:0.73rem; line-height:1.55;">
+          <b>(1) Zn ＋ Cu<sup>2+</sup></b> <span class="tag-yes">自發 ✓</span><br>
+          Δ<i>E</i>° ＝ Cu還 － Zn還 ＝ (+0.34) － (-0.76) ＝ <b style="color:var(--chalk-green);">+1.10 ＞ 0</b><br>
+
+          <b>(2) Zn ＋ M<sup>2+</sup></b> <span class="tag-yes">自發 ✓</span><br>
+          Δ<i>E</i>° ＝ M還 － Zn還 ＝ (-0.25) － (-0.76) ＝ <b style="color:var(--chalk-green);">+0.51 ＞ 0</b><br>
+
+          <b>(3) M ＋ Zn<sup>2+</sup></b> <span class="tag-no">非自發 ✕</span><br>
+          Δ<i>E</i>° ＝ Zn還 － M還 ＝ (-0.76) － (-0.25) ＝ <span class="cloze" style="color:var(--chalk-red); font-weight:bold;">-0.51 ＜ 0</span><br>
+
+          <div style="margin-top:6px; padding-top:5px; border-top:1px dashed var(--card-border);">
+            <b>(4) Cu ＋ M<sup>2+</sup></b> <span class="tag-no">非自發 ✕</span>
+            <table style="width:100%; border-collapse:collapse; margin:4px 0; font-size:0.71rem; line-height:1.45;">
+              <tr>
+                <td style="width:22px; color:var(--chalk-yellow); font-weight:700;"></td>
+                <td style="text-align:right; white-space:nowrap;">Cu</td>
+                <td style="text-align:center; width:18px;">→</td>
+                <td style="white-space:nowrap;">Cu<sup>2+</sup> ＋ 2e<sup>-</sup></td>
+                <td style="text-align:right; white-space:nowrap; color:var(--chalk-pink);"><i>E</i>°＝-0.34</td>
+              </tr>
+              <tr style="border-bottom:1.5px solid var(--text-sub);">
+                <td style="color:var(--chalk-yellow); font-weight:700;">＋)</td>
+                <td style="text-align:right; white-space:nowrap;">M<sup>2+</sup> ＋ 2e<sup>-</sup></td>
+                <td style="text-align:center;">→</td>
+                <td style="white-space:nowrap;">M</td>
+                <td style="text-align:right; white-space:nowrap; color:var(--chalk-cyan);"><i>E</i>°＝-0.25</td>
+              </tr>
+              <tr>
+                <td style="padding-top:3px;"></td>
+                <td style="padding-top:3px; text-align:right; font-weight:800; white-space:nowrap;">Cu ＋ M<sup>2+</sup></td>
+                <td style="padding-top:3px; text-align:center; font-weight:800;">→</td>
+                <td style="padding-top:3px; font-weight:800; white-space:nowrap;">M ＋ Cu<sup>2+</sup></td>
+                <td style="padding-top:3px; text-align:right; font-weight:800; white-space:nowrap; color:var(--chalk-red);">Δ<i>E</i>°＝<span class="cloze">-0.59</span>＜0</td>
+              </tr>
+            </table>
+          </div>
+
+          <div style="margin-top:4px; padding:5px 6px; background:rgba(253,224,71,0.1); border-radius:5px; border:1px dashed var(--chalk-yellow);">
+            <b>(5) M ＋ Cu<sup>2+</sup></b> <span class="tag-yes">自發 ✓</span><br>
+            <span style="color:var(--chalk-yellow); font-weight:700;">★ 展哥捷徑：</span>(4) 與 (5) 互為逆反應，<b>只需算其中一個即可，另一個答案直接相反</b>！<br>
+            由 (4) 知 Δ<i>E</i>° ＝ -0.59 V ⇒ (5) 的 Δ<i>E</i>° ＝ <span class="cloze" style="color:var(--chalk-green); font-weight:bold;">+0.59 V ＞ 0</span>
+          </div>
+        </div>
+
+        <div class="note-pill">
+          🎯 展哥重點：算出來 Δ<i>E</i>° ＞ 0 才自發；若為負值代表逆反應才自發！
+        </div>
+      </div>
+
+      <!-- 欄位四：影響 ΔE° 的因素與參考基準改變 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>四、影響 Δ<i>E</i>° 之因素</span>
+          <span style="font-size:0.72rem; opacity:0.85;">溫度 · 種類 · 基準</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-green); padding:7px;">
+          <div class="sub-head" style="color:var(--chalk-green);">Δ<i>E</i>° 是否受下列因素影響？</div>
+          <div style="font-size:0.76rem; line-height:1.58;">
+            <b>1. 溫度</b> <span class="tag-yes">✓ 會影響</span>
+            <div style="display:flex; gap:2px; margin:2px 0 4px 6px;">
+              <span style="white-space:nowrap;">例如電池：</span>
+              <div>
+                <i>T</i> ↑ 時 Δ<i>E</i>° ↓（<span class="cloze" style="color:var(--chalk-pink); font-weight:bold;">電壓不如預期</span>）；<br>
+                <i>T</i> ↓ 時 Δ<i>E</i>° ↑（<span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">散熱很重要</span>）。
+              </div>
+            </div>
+            <b>2. 氧化劑或還原劑種類</b> <span class="tag-yes">✓ 會影響</span><br>
+            <b>3. 改成不用氫當參考（<i>E</i>° ＝ 0）</b> <span class="tag-no">✕ 不會影響</span>
+          </div>
+        </div>
+
+        <!-- 內嵌 SVG 2：更換參考點（H=0 改為 Ni=0）數線對照圖 -->
+        <div class="diagram-slot">
+          <svg viewBox="0 0 320 144" role="img" aria-label="比較以氫為零點與以鎳為零點的電位數線圖，說明電位差不變">
+            <defs>
+              <marker id="arr-num" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" class="svg-text-sub" />
+              </marker>
+            </defs>
+
+            <!-- 上方數線：以 H = 0 為基準 -->
+            <text x="14" y="16" class="svg-text-sub" style="fill:var(--chalk-cyan);">① 以 H 為 0 V：</text>
+            <line x1="20" y1="42" x2="298" y2="42" class="svg-axis" marker-end="url(#arr-num)" />
+
+            <line x1="60" y1="36" x2="60" y2="48" class="svg-neg" stroke-width="2" />
+            <text x="60" y="61" text-anchor="middle" class="svg-text" style="fill:var(--chalk-pink);">Cu</text>
+            <text x="60" y="31" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-pink);">-0.34</text>
+
+            <line x1="145" y1="35" x2="145" y2="49" class="svg-cyan" stroke-width="2.2" />
+            <text x="145" y="61" text-anchor="middle" class="svg-text" style="fill:var(--chalk-cyan);">H</text>
+            <text x="145" y="31" text-anchor="middle" class="svg-text" style="fill:var(--chalk-cyan);">0</text>
+
+            <line x1="252" y1="36" x2="252" y2="48" class="svg-pos" stroke-width="2" />
+            <text x="252" y="61" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green);">Zn</text>
+            <text x="252" y="31" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green);">+0.76</text>
+
+            <!-- 電位差 1.10 V 括弧 -->
+            <path d="M 60 22 Q 156 8 252 22" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.5" />
+            <text x="156" y="14" text-anchor="middle" class="svg-text" style="fill:var(--chalk-yellow); font-size:10px;">ΔE° ＝ 1.10 V</text>
+
+            <!-- 下方數線：改以 Ni (M) = 0 為基準 -->
+            <text x="14" y="84" class="svg-text-sub" style="fill:var(--chalk-orange);">② 改以 Ni (M) 為 0 V（全部平移）：</text>
+            <line x1="20" y1="110" x2="298" y2="110" class="svg-axis" marker-end="url(#arr-num)" />
+
+            <line x1="60" y1="104" x2="60" y2="116" class="svg-neg" stroke-width="2" />
+            <text x="60" y="129" text-anchor="middle" class="svg-text" style="fill:var(--chalk-pink);">Cu</text>
+            <text x="60" y="99" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-pink);">-0.59</text>
+
+            <line x1="184" y1="103" x2="184" y2="117" stroke="var(--chalk-orange)" stroke-width="2.2" />
+            <text x="184" y="129" text-anchor="middle" class="svg-text" style="fill:var(--chalk-orange);">Ni</text>
+            <text x="184" y="99" text-anchor="middle" class="svg-text" style="fill:var(--chalk-orange);">0</text>
+
+            <line x1="252" y1="104" x2="252" y2="116" class="svg-pos" stroke-width="2" />
+            <text x="252" y="129" text-anchor="middle" class="svg-text" style="fill:var(--chalk-green);">Zn</text>
+            <text x="252" y="99" text-anchor="middle" class="svg-text-sub" style="fill:var(--chalk-green);">+0.51</text>
+
+            <!-- 下方電位差仍為 1.10 V -->
+            <path d="M 60 135 Q 156 145 252 135" fill="none" stroke="var(--chalk-yellow)" stroke-width="1.5" />
+            <text x="156" y="139" text-anchor="middle" class="svg-text" style="fill:var(--chalk-yellow); font-size:9.8px;">間距不變：ΔE° 仍為 1.10 V</text>
+          </svg>
+          <div class="diagram-caption">圖 2：更換零點基準僅平移座標，兩電極間的 Δ<i>E</i>° 完全不變</div>
+        </div>
+
+        <div class="note-pill">
+          ⚠️ 展哥必考：改參考點會改變單一電極的 <i>E</i>°，但<span class="cloze">絕對不會改變 Δ<i>E</i>°</span>！
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 延伸思維專區 -->
+    <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
+        <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
+          <span>🧠 【展氏新解】延伸思維：半反應係數不乘電位、強度性質、能斯特方程式與 Δ<i>E</i>° vs <i>E</i>°</span>
+        </div>
+        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">強度性質 · 半反應實戰 · 能斯特方程式 · ΔE° vs E°</span>
+      </div>
+
+      <div class="ext-grid">
+
         <!-- 區塊 A -->
         <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
           <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem;">
@@ -77,3 +915,269 @@
             </div>
           </div>
         </div>
+
+        <!-- 區塊 C -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-yellow); font-size:0.88rem;">
+            📌 C. 非標準濃度怎麼影響實際電壓 <i>E</i>？（能斯特方程式）
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            標準電位 Δ<i>E</i>° 固定在 1 M、1 atm、25°C 下測量；若為<b>非標準濃度</b>，可由 25°C 的<b>能斯特方程式</b>定量判斷：
+          </p>
+          <div class="chem-eq-hero" style="color:var(--chalk-cyan); font-size:0.78rem; margin:2px 0; padding:6px 4px;">
+            <i>E</i> ＝ <i>E</i>° － (0.0592 / <i>n</i>) log <i>Q</i>
+          </div>
+          <p style="font-size:0.75rem; color:var(--text-sub); line-height:1.5; margin-top:auto;">
+            • <i>n</i> ＝ 轉移電子莫耳數；<i>Q</i> ＝ [產物離子] / [反應物離子]<br>
+            • 增加反應物離子濃度（如 [Cu<sup>2+</sup>] ↑）⇒ <b><i>Q</i> ↓ ⇒ 實際電壓 <i>E</i> ↑</b>；反之增加產物離子濃度則 <i>Q</i> ↑ ⇒ <i>E</i> ↓。
+          </p>
+        </div>
+
+        <!-- 區塊 D -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-pink); font-size:0.88rem;">
+            📌 D. 「Δ<i>E</i>° ＞ 0」與「<i>E</i>° ＞ 0」意義差在哪？
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            兩者只差一個 <b>Δ</b>，但物理意義完全不同，千萬別混為一談：
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.73rem; line-height:1.58; margin-top:auto;">
+            • <b style="color:var(--chalk-cyan);"><i>E</i>° ＞ 0（單一半反應）</b>：<br>
+            &nbsp;&nbsp;只是<b>相對於氫（0 V）</b>的活性高低（例：Zn 氧化電位 +0.76 V，僅代表比 H 易失電子，<b>不代表一定會反應</b>）。<br>
+            • <b style="color:var(--chalk-green);">Δ<i>E</i>° ＞ 0（完整氧化還原）</b>：<br>
+            &nbsp;&nbsp;代表<b>兩個半反應相加</b>的總電位差為正 ⇒ 平衡向右（<i>K</i> ＞ 1），該反應為<b style="color:var(--chalk-yellow);">自發反應</b>！
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 頁尾版權 -->
+    <div class="footer">
+      <div>展氏新解 · 氧化還原反應的平衡趨勢（ΔE°）與自發性預測</div>
+      <div class="footer-copyright">© 展氏新解 版權所有</div>
+      <div style="font-size:0.78rem; opacity:0.85; margin-top:4px;">
+        👀 累計點閱：<span id="pageViews" style="color:var(--chalk-yellow); font-weight:bold;">1</span> 次
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 隨堂測驗 Modal -->
+  <div id="quizModal" class="quiz-modal">
+    <div class="quiz-card-container">
+      <div class="quiz-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="brand-tag">展氏新解</span>
+          <h2 style="font-size:1.15rem; font-weight:900;">氧化還原平衡趨勢與 ΔE° 即時檢測</h2>
+        </div>
+        <button class="btn" style="background:#dc2626; color:#fff; border:none;" onclick="closeQuiz()">✕ 關閉返回講義</button>
+      </div>
+
+      <div class="quiz-stats-bar">
+        <span>已作答：<b id="answeredCount">0</b> / <span id="totalCount">5</span> 題</span>
+        <span>答對率：<b id="accuracyRate" style="color:var(--chalk-yellow);">0%</b></span>
+        <button class="btn" style="padding:2px 8px; font-size:0.75rem;" onclick="resetQuiz()">🔄 全部重置</button>
+      </div>
+
+      <div id="quizList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    // 累計點閱：從 1 開始，每次載入／重新整理遞增並存入 localStorage
+    (function initPageViews() {
+      const STORAGE_KEY = 'zhan_redox_deltaE_views_v1';
+      const el = document.getElementById('pageViews');
+      if (!el) return;
+      let count = 1;
+      try {
+        const prev = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        count = Number.isFinite(prev) && prev >= 1 ? prev + 1 : 1;
+        localStorage.setItem(STORAGE_KEY, String(count));
+      } catch (err) {
+        count = 1;
+      }
+      el.textContent = String(count);
+    })();
+
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        level: "平衡趨勢與自發性",
+        question: "關於氧化還原反應的電位差 ΔE° 與平衡常數 K 的關係，下列敘述何者正確？",
+        options: [
+          "A. 當 ΔE° ＞ 0 時，K ＜ 1，表示反應物多、平衡向左",
+          "B. 當 ΔE° ＞ 0 時，K ＞ 1，表示產物多、平衡向右，為自發反應",
+          "C. 當 ΔE° ＜ 0 時，反應仍會自發向右進行到底",
+          "D. ΔE° ＝ 1 V 時，K 約等於 1，反應幾乎不進行",
+          "E. ΔE° 與反應的平衡趨勢完全無關"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• 當 ΔE° ＞ 0 時，平衡常數 K ＞ 1（例如 ΔE° ＝ 1 V 時 K 約達 10¹⁸～¹⁹），代表產物遠多於反應物、平衡向右，屬於<b>自發反應</b>。故選 B。"
+      },
+      {
+        id: 2,
+        level: "公式推導與變號",
+        question: "已知 Zn 的標準氧化電位為 +0.76 V，Cu 的標準氧化電位為 -0.34 V。計算反應 Zn ＋ Cu²⁺ → Cu ＋ Zn²⁺ 的 ΔE° 時，下列算式何者正確？",
+        options: [
+          "A. 0.76 ＋ (-0.34) ＝ +0.42 V",
+          "B. (-0.34) － 0.76 ＝ -1.10 V",
+          "C. 0.76 － (-0.34) ＝ +1.10 V",
+          "D. (-0.76) ＋ (-0.34) ＝ -1.10 V",
+          "E. 2 × 0.76 － (-0.34) ＝ +1.86 V"
+        ],
+        answer: 2,
+        explanation: "【展氏新解解析】：<br>• Zn 發生氧化（+0.76 V），Cu²⁺ 發生還原（為 Cu 氧化電位變號，即 +0.34 V）。<br>• 相加得 ΔE° ＝ 0.76 ＋ 0.34 ＝ 0.76 － (-0.34) ＝ <b>+1.10 V</b>。故選 C。"
+      },
+      {
+        id: 3,
+        level: "標準還原電位預測",
+        question: "已知標準還原電位：Zn²⁺/Zn ＝ -0.76 V、M²⁺/M ＝ -0.25 V、Cu²⁺/Cu ＝ +0.34 V。下列哪一個反應在標準狀態下「不會」自發進行？",
+        options: [
+          "A. Zn ＋ Cu²⁺ → Zn²⁺ ＋ Cu",
+          "B. Zn ＋ M²⁺ → Zn²⁺ ＋ M",
+          "C. M ＋ Cu²⁺ → M²⁺ ＋ Cu",
+          "D. Cu ＋ M²⁺ → Cu²⁺ ＋ M",
+          "E. 以上皆為自發反應"
+        ],
+        answer: 3,
+        explanation: "【展氏新解解析】：<br>• 利用「還原者還原電位 － 氧化者還原電位」判斷：<br>• D 選項中 M²⁺ 還原、Cu 氧化，ΔE° ＝ (-0.25) － (+0.34) ＝ <b>-0.59 V ＜ 0</b>，故為非自發反應。故選 D。"
+      },
+      {
+        id: 4,
+        level: "影響 ΔE° 之因素",
+        question: "若將電化學標準參考電極從「氫電極（H⁺/H₂ ＝ 0 V）」改為「鎳電極（Ni²⁺/Ni ＝ 0 V）」，則 Zn ＋ Cu²⁺ → Cu ＋ Zn²⁺ 的 ΔE° 會如何變化？",
+        options: [
+          "A. 變大 0.25 V",
+          "B. 變小 0.25 V",
+          "C. 變成負值，反應不再自發",
+          "D. 完全不變，仍為 +1.10 V",
+          "E. 變成原本的一半"
+        ],
+        answer: 3,
+        explanation: "【展氏新解解析】：<br>• 更換參考零點會使所有半反應的單一電位 <i>E</i>° 同時平移相同數值，但兩電極之間的<b>相對電位差 ΔE° 完全不變</b>，仍為 +1.10 V。故選 D。"
+      },
+      {
+        id: 5,
+        level: "延伸觀念：強度性質",
+        question: "已知 Ag⁺ ＋ e⁻ → Ag 的標準還原電位為 +0.80 V。當我們為了平衡電子數而將該半反應寫成「2Ag⁺ ＋ 2e⁻ → 2Ag」時，其標準還原電位應為多少？",
+        options: [
+          "A. +1.60 V",
+          "B. +0.80 V",
+          "C. +0.40 V",
+          "D. -0.80 V",
+          "E. -1.60 V"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• 電位是<b>強度性質</b>（每庫侖電量的能量），與方程式係數倍數無關！半反應倒寫需變號，但乘以係數時電位 <b>E° 保持 +0.80 V 不變</b>。故選 B。"
+      }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizList');
+      container.innerHTML = '';
+      document.getElementById('totalCount').innerText = QUESTION_BANK.length;
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'question-block';
+
+        let optsHtml = q.options.map((opt, optIdx) => `
+          <button class="opt-btn" id="btn_${q.id}_${optIdx}" onclick="selectAnswer(${q.id}, ${optIdx}, ${q.answer})">
+            ${opt}
+          </button>
+        `).join('');
+
+        qCard.innerHTML = `
+          <div>
+            <span class="q-badge">${q.level}</span>
+            <div style="font-weight: 800; font-size: 0.92rem; line-height: 1.5; margin-top: 4px;">第 ${idx + 1} 題：${q.question}</div>
+          </div>
+          <div class="option-list">${optsHtml}</div>
+          <div class="expl-box" id="expl_${q.id}">${q.explanation}</div>
+        `;
+        container.appendChild(qCard);
+      });
+      updateStats();
+    }
+
+    function selectAnswer(qid, selectedIdx, correctIdx) {
+      if (userAnswers[qid] !== undefined) return;
+      userAnswers[qid] = selectedIdx;
+      const q = QUESTION_BANK.find(item => item.id === qid);
+
+      q.options.forEach((_, optIdx) => {
+        const btn = document.getElementById(`btn_${qid}_${optIdx}`);
+        btn.disabled = true;
+        if (optIdx === correctIdx) {
+          btn.classList.add('correct');
+          btn.innerHTML += ' ✓ (正確)';
+        }
+      });
+
+      if (selectedIdx !== correctIdx) {
+        const wrongBtn = document.getElementById(`btn_${qid}_${selectedIdx}`);
+        wrongBtn.classList.add('wrong');
+        wrongBtn.innerHTML += ' ✕ (您的選擇)';
+      }
+
+      document.getElementById(`expl_${qid}`).classList.add('show');
+      updateStats();
+    }
+
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      document.getElementById('answeredCount').innerText = answeredCount;
+
+      let correctCount = 0;
+      answeredKeys.forEach(qid => {
+        const q = QUESTION_BANK.find(item => item.id == qid);
+        if (userAnswers[qid] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      document.getElementById('accuracyRate').innerText = accuracy + '%';
+    }
+
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach(key => delete userAnswers[key]);
+      renderQuiz();
+    }
+
+    function openQuiz() {
+      document.getElementById('quizModal').classList.add('active');
+      renderQuiz();
+    }
+
+    function closeQuiz() {
+      document.getElementById('quizModal').classList.remove('active');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('theme-paper');
+    }
+
+    function toggleCloze() {
+      document.body.classList.toggle('cloze-mode');
+      document.querySelectorAll('.cloze').forEach(el => el.classList.remove('revealed'));
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!document.body.classList.contains('cloze-mode')) return;
+      const clozeTarget = e.target.closest('.cloze');
+      if (clozeTarget) {
+        e.stopPropagation();
+        clozeTarget.classList.toggle('revealed');
+      }
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
