@@ -829,9 +829,9 @@
     <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
         <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
-          <span>🧠 【展氏新解】延伸思維：半反應係數不乘電位、強度性質、能斯特方程式與 Δ<i>E</i>° vs <i>E</i>°</span>
+          <span>🧠 【展氏新解】延伸思維：半反應係數不乘電位、強度性質、Δ<i>E</i>° vs <i>E</i>° 與能斯特方程式</span>
         </div>
-        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">強度性質 · 半反應實戰 · 能斯特方程式 · ΔE° vs E°</span>
+        <span style="font-size: 0.78rem; background: var(--ext-badge-bg); border: 1px solid var(--ext-badge-border); color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">強度性質 · 半反應實戰 · ΔE° vs E° · 能斯特方程式</span>
       </div>
 
       <div class="ext-grid">
@@ -918,8 +918,24 @@
 
         <!-- 區塊 C -->
         <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-weight:800; color:var(--chalk-pink); font-size:0.88rem;">
+            📌 C. 「Δ<i>E</i>° ＞ 0」與「<i>E</i>° ＞ 0」意義差在哪？
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
+            兩者只差一個 <b>Δ</b>，但物理意義完全不同，千萬別混為一談：
+          </p>
+          <div class="reaction-box" style="padding:6px; font-size:0.73rem; line-height:1.58; margin-top:auto;">
+            • <b style="color:var(--chalk-cyan);"><i>E</i>° ＞ 0（單一半反應）</b>：<br>
+            &nbsp;&nbsp;只是<b>相對於氫（0 V）</b>的活性高低（例：Zn 氧化電位 +0.76 V，僅代表比 H 易失電子，<b>不代表一定會反應</b>）。<br>
+            • <b style="color:var(--chalk-green);">Δ<i>E</i>° ＞ 0（完整氧化還原）</b>：<br>
+            &nbsp;&nbsp;代表<b>兩個半反應相加</b>的總電位差為正 ⇒ 平衡向右（<i>K</i> ＞ 1），該反應為<b style="color:var(--chalk-yellow);">自發反應</b>！
+          </div>
+        </div>
+
+        <!-- 區塊 D -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
           <div style="font-weight:800; color:var(--chalk-yellow); font-size:0.88rem;">
-            📌 C. 非標準濃度怎麼影響實際電壓 <i>E</i>？（能斯特方程式）
+            📌 D. 非標準濃度怎麼影響實際電壓 <i>E</i>？（能斯特方程式）
           </div>
           <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
             標準電位 Δ<i>E</i>° 固定在 1 M、1 atm、25°C 下測量；若為<b>非標準濃度</b>，可由 25°C 的<b>能斯特方程式</b>定量判斷：
@@ -931,22 +947,6 @@
             • <i>n</i> ＝ 轉移電子莫耳數；<i>Q</i> ＝ [產物離子] / [反應物離子]<br>
             • 增加反應物離子濃度（如 [Cu<sup>2+</sup>] ↑）⇒ <b><i>Q</i> ↓ ⇒ 實際電壓 <i>E</i> ↑</b>；反之增加產物離子濃度則 <i>Q</i> ↑ ⇒ <i>E</i> ↓。
           </p>
-        </div>
-
-        <!-- 區塊 D -->
-        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem; display:flex; flex-direction:column; gap:6px;">
-          <div style="font-weight:800; color:var(--chalk-pink); font-size:0.88rem;">
-            📌 D. 「Δ<i>E</i>° ＞ 0」與「<i>E</i>° ＞ 0」意義差在哪？
-          </div>
-          <p style="font-size:0.78rem; color:var(--text-sub); line-height:1.52;">
-            兩者只差一個 <b>Δ</b>，但物理意義完全不同，千萬別混為一談：
-          </p>
-          <div class="reaction-box" style="padding:6px; font-size:0.73rem; line-height:1.58; margin-top:auto;">
-            • <b style="color:var(--chalk-cyan);"><i>E</i>° ＞ 0（單一半反應）</b>：<br>
-            &nbsp;&nbsp;只是<b>相對於氫（0 V）</b>的活性高低（例：Zn 氧化電位 +0.76 V，僅代表比 H 易失電子，<b>不代表一定會反應</b>）。<br>
-            • <b style="color:var(--chalk-green);">Δ<i>E</i>° ＞ 0（完整氧化還原）</b>：<br>
-            &nbsp;&nbsp;代表<b>兩個半反應相加</b>的總電位差為正 ⇒ 平衡向右（<i>K</i> ＞ 1），該反應為<b style="color:var(--chalk-yellow);">自發反應</b>！
-          </div>
         </div>
 
       </div>
